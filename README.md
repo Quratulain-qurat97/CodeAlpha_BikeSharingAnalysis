@@ -41,6 +41,33 @@ The dataset contains daily bike rental information, including weather conditions
 
 **Note:** Total daily rentals (`cnt`) represent the combined casual and registered rentals.
 
+### Data Quality Checks
+
+Before performing the analysis, I conducted SQL-based data quality checks to assess the dataset's completeness and consistency.
+
+| Validation Check | Result |
+|---|---:|
+| Total records | 731 |
+| Missing dates | 0 |
+| Missing weather values | 0 |
+| Missing temperature values | 0 |
+| Missing casual rental values | 0 |
+| Missing registered rental values | 0 |
+| Missing total rental values | 0 |
+| Duplicate dates | 0 |
+| Total rentals | 3,292,679 |
+| Casual rentals | 620,017 |
+| Registered rentals | 2,672,662 |
+| Rental calculation difference | 0 |
+
+**Key Observations**
+- No missing values were found in the six checked columns.
+- No duplicate dates were identified.
+- The total rental count is consistent with the sum of casual and registered rentals.
+- The dataset contains 731 daily observations covering 2011–2012.
+
+These checks indicate that the dataset passed the selected completeness, duplicate-date, and rental-total consistency checks. They do not establish that every column is free from invalid or unusual values.
+
 ## Tools and Technologies
 
 - MySQL
@@ -157,8 +184,8 @@ ORDER BY average_daily_rentals ASC;
 |---|---:|
 | Cold | 1,703.17 |
 | Mild | 3,753.80 |
-| Warm | 5,642.88 |
 | Hot | 5,430.65 |
+| Warm | 5,642.88 |
 
 **Key Findings**
 - Warm conditions recorded the highest average daily rentals (5,642.88).
@@ -247,8 +274,8 @@ ORDER BY weather_condition;
 | Weather Condition | Average Casual Rentals | Average Registered Rentals |
 |---|---:|---:|
 | Clear or Partly Cloudy | 964.03 | 3,912.76 |
-| Misty or Cloudy | 687.35 | 3,348.51 |
 | Light Rain or Snow | 185.48 | 1,617.81 |
+| Misty or Cloudy | 687.35 | 3,348.51 |
 
 **Key Findings**
 - Registered users recorded more average daily rentals than casual users across all observed weather conditions.
@@ -295,9 +322,9 @@ ORDER BY average_daily_rentals ASC;
 | Monday | 4,338.12 |
 | Tuesday | 4,510.66 |
 | Wednesday | 4,548.54 |
+| Saturday | 4,550.54 |
 | Thursday | 4,667.26 |
 | Friday | 4,690.29 |
-| Saturday | 4,550.54 |
 
 **Key Findings**
 - Friday recorded the highest average daily rentals (4,690.29).
